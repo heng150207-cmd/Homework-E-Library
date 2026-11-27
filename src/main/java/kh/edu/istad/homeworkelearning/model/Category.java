@@ -11,17 +11,21 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name="categories")
+@Table(name = "categories")
 public class Category {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(unique = true ,nullable = false, length = 30)
+    @Column(unique = true, nullable = false, length = 30)
     private String name;
 
     @Column(length = 255)
     private String icon;
+
     @Column(nullable = false)
-    private Boolean is_deleated;
+    private Boolean isDeleted;
+    @OneToMany(mappedBy = "category")
+    private List<Course> courses;
 }

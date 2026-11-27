@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;
+import java.util.List;
 
 @Getter
 @Setter
@@ -18,34 +19,39 @@ public class Course {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false)
     private Integer id;
-    @Column(length = 4)
     private Integer count_rating;
     private Timestamp created_at;
     @Column(length = 255)
     private String description;
-    @Column(nullable = false)
     private Float discount_percent;
-    @Column(nullable = false)
     private Boolean is_deleted;
-    @Column(nullable = false)
     private Boolean is_published;
     @Column(length = 255)
     private String keyword;
     @Column(length = 255)
     private String level;
-    @Column(nullable = false)
-    public BigDecimal price;
+    @Column(precision = 38, scale = 2)
+    private BigDecimal price;
     @Column(length = 255)
     private String slug;
     private Float star_rating;
     @Column(length = 255)
-    private String thumnail;
+    private String thumbnail;
     @Column(length = 255)
     private String title;
     private Float total_hours;
     private Timestamp updated_at;
-    private Integer category_id;
-    @Column(length = 255)
-    private String instructor_id;
+
+    @ManyToOne()
+    private Category category;
+
+    @ManyToOne()
+    private InstructorProfile instructor;
+
+    @OneToMany(mappedBy = "course")
+    private List<Video> videos;
+
+    @OneToMany(mappedBy = "course")
+    private List<Enrollment> enrollments;
 
 }
